@@ -32,6 +32,15 @@ const eslintConfig = defineConfig([
       'react-refresh/only-export-components': 'off',
     },
   },
+  {
+    // Context modules intentionally export both the `*Provider` component
+    // and its companion `use*` hook — the standard React context pattern —
+    // which trips the same "only export components" rule as above.
+    files: ['src/context/**/*.tsx'],
+    rules: {
+      'react-refresh/only-export-components': 'off',
+    },
+  },
 ]);
 
 export default eslintConfig;
